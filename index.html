@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang=zh-CN><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><script>var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(a)') || CSS.supports('top: constant(a)'))
+            document.write('<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' + (coverSupport ? ', viewport-fit=cover' : '') + '" />')</script><link rel=stylesheet href=./static/index.ed4a2d2b.css></head><body><noscript><strong>Please enable JavaScript to continue.</strong></noscript><div id=app></div><script src=./static/js/chunk-vendors.cd81c1ae.js></script><script src=./static/js/index.b8d60b11.js></script><script>
+(function(){
+  // 微信/支付宝 小程序跳转兼容：把 wx.miniProgram.redirectTo(url) 转成 uni-app 页面栈跳转
+  window.wx = window.wx || {};
+  window.wx.miniProgram = window.wx.miniProgram || {};
+  window.wx.miniProgram.redirectTo = function(opt){
+    try {
+      var u = (opt && opt.url) || '';
+      if (!u) return;
+      var h = '#/' + String(u).replace(/^\//,'');
+      // 主 H5 内的 uni-app 路由用 hash，直接改 hash
+      window.location.hash = h;
+    } catch(e) {}
+  };
+  window.wx.miniProgram.navigateTo = window.wx.miniProgram.redirectTo;
+  window.wx.miniProgram.switchTab = window.wx.miniProgram.redirectTo;
+  window.wx.miniProgram.reLaunch = function(opt){
+    try { var u=(opt&&opt.url)||''; if(u) window.location.hash = '#/' + String(u).replace(/^\//,''); } catch(e){}
+  };
+})();
+</script>
+</body></html>
