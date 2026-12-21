@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>API 测试</title><style>body{font-family:monospace;padding:10px;font-size:13px;word-break:break-all;background:#f0f0f0}
+div{margin:6px 0;padding:6px;background:#fff;border-radius:6px}</style></head><body>
+<div id="out">测试中...</div>
+<script>
+const out = document.getElementById('out');
+function log(s){ out.innerHTML += '<div>' + s + '</div>'; }
+const U = crypto.randomUUID();
+const API = 'https://tdcb.abdc.org.cn:8002/api';
+log('UUID: ' + U);
+fetch(API + '/encrypt/ignoreNdList', {headers:{'Generator-Userid':U,'ClientId':U,'X-Server-Id':'p2'}})
+.then(r => { log('1. ignoreNdList status=' + r.status); return r.text(); })
+.then(t => log('   body: ' + t.slice(0,120)))
+.then(() => fetch(API + '/nxb/verify?name=432831193808263211', {headers:{'Generator-Userid':U,'ClientId':U,'X-Server-Id':'p2'}}))
+.then(r => { log('2. nxb/verify status=' + r.status); return r.text(); })
+.then(t => log('   body: ' + t.slice(0,150)))
+.then(() => fetch(API + '/app/loginFace?name=432831193808263211', {headers:{'Generator-Userid':U,'ClientId':U,'X-Server-Id':'p2'}}))
+.then(r => { log('3. loginFace status=' + r.status); return r.text(); })
+.then(t => log('   body: ' + t.slice(0,150)))
+.catch(e => log('FETCH ERROR: ' + e.message));
+</script></body></html>
