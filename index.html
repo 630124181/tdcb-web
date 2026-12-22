@@ -2,7 +2,7 @@
             document.write('<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' + (coverSupport ? ', viewport-fit=cover' : '') + '" />')</script><link rel=stylesheet href=./static/index.ed4a2d2b.css></head><body><noscript><strong>Please enable JavaScript to continue.</strong></noscript><div id=app></div><script src=./static/js/chunk-vendors.cd81c1ae.js></script><script>
 (function(){
   // 先用官方地址兜底，再尝试拉取动态配置
-  window.__APIBASE__ = "https://tdcb.abdc.org.cn:8002/api/";
+  window.__APIBASE__ = "http://127.0.0.1:18766/api/";
   fetch("./apiconfig.json?v=" + Date.now()).then(function(r){return r.json()}).then(function(j){
     if (j && j.apiBase) { window.__APIBASE__ = j.apiBase; }
   }).catch(function(){});
