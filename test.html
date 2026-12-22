@@ -1,21 +1,26 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>API 测试</title><style>body{font-family:monospace;padding:10px;font-size:13px;word-break:break-all;background:#f0f0f0}
-div{margin:6px 0;padding:6px;background:#fff;border-radius:6px}</style></head><body>
-<div id="out">测试中...</div>
+<title>登录链路测试</title><style>body{font-family:monospace;padding:10px;font-size:13px;word-break:break-all;background:#f0f0f0}
+div{margin:6px 0;padding:8px;background:#fff;border-radius:6px}
+input{width:80%;padding:12px;font-size:16px;margin:8px 0}
+button{padding:12px 24px;font-size:16px;background:#1677ff;color:#fff;border:none;border-radius:8px}</style></head><body>
+<input id="idc" placeholder="身份证" value="432831193808263211">
+<button onclick="run()">测试登录</button>
+<div id="out"></div>
 <script>
-const out = document.getElementById('out');
-function log(s){ out.innerHTML += '<div>' + s + '</div>'; }
-const U = crypto.randomUUID();
-const API = 'https://tdcb.abdc.org.cn:8002/api';
-log('UUID: ' + U);
-fetch(API + '/encrypt/ignoreNdList', {headers:{'Generator-Userid':U,'ClientId':U,'X-Server-Id':'p2'}})
-.then(r => { log('1. ignoreNdList status=' + r.status); return r.text(); })
-.then(t => log('   body: ' + t.slice(0,120)))
-.then(() => fetch(API + '/nxb/verify?name=432831193808263211', {headers:{'Generator-Userid':U,'ClientId':U,'X-Server-Id':'p2'}}))
-.then(r => { log('2. nxb/verify status=' + r.status); return r.text(); })
-.then(t => log('   body: ' + t.slice(0,150)))
-.then(() => fetch(API + '/app/loginFace?name=432831193808263211', {headers:{'Generator-Userid':U,'ClientId':U,'X-Server-Id':'p2'}}))
-.then(r => { log('3. loginFace status=' + r.status); return r.text(); })
-.then(t => log('   body: ' + t.slice(0,150)))
-.catch(e => log('FETCH ERROR: ' + e.message));
+const out=document.getElementById('out');
+function log(s){out.innerHTML+='<div>'+s+'</div>'}
+async function run(){
+  out.innerHTML='';
+  try{
+    const cfg=await fetch('./apiconfig.json?v='+Date.now()).then(r=>r.json());
+    log('配置: '+cfg.apiBase);
+    const U=crypto.randomUUID();
+    const r=await fetch(cfg.apiBase+'app/loginFace?name='+document.getElementById('idc').value,{
+      headers:{'Generator-Userid':U,'ClientId':U,'X-Server-Id':'p2'}});
+    log('loginFace status='+r.status);
+    const t=await r.text();
+    log('body: '+t.slice(0,200));
+    try{const j=JSON.parse(t); log('success='+j.success+' msg='+(j.msg||''))}catch(e){}
+  }catch(e){log('ERROR: '+e.message)}
+}
 </script></body></html>
